@@ -2,7 +2,7 @@
 const CONTACT="contact@evangelys.fr";
 const ROOT=window.EVANGELYS_ROOT||"";
 const STRIPE={
-  creche:{"9p":"https://buy.stripe.com/cNidR80Ap8vt1BZ0e4gUM00"},
+  creche:{"9p":"https://buy.stripe.com/5kQ28q2IxcLJ5Sf6CsgUM0l"},
   lourdes:{9:"https://buy.stripe.com/28E9ASaaZ3b9fsP5yogUM01",12:"https://buy.stripe.com/7sY28q5UJbHFfsP9OEgUM02",15:"https://buy.stripe.com/3cI4gy2Ix2750xV6CsgUM03"},
   miraculeuse:{9:"https://buy.stripe.com/00wbJ03MBh1Z0xVd0QgUM04",12:"https://buy.stripe.com/4gM9ASfvj5jh6Wj4ukgUM05",15:"https://buy.stripe.com/bJe6oGgznfXVfsP9OEgUM06"},
   famille:{9:"https://buy.stripe.com/3cI14m6YN4fd4Obgd2gUM07",12:"https://buy.stripe.com/14AbJ02Ix9zxfsP0e4gUM08"}
@@ -25,7 +25,7 @@ const MODELS=[
   {id:"creche",slug:"creche-de-noel-9-pieces",name:"La crèche de Noël",kind:"10 pièces",
    text:"Une crèche de Noël moderne en 10 pièces : l'arche à l'étoile, Joseph, Marie, l'Enfant dans sa mangeoire, l'âne, le bœuf et les trois Rois mages et leur dromadaire. Des formes simples et douces, toutes en blanc, pour une crèche moderne sur une étagère ou une cheminée.",
    colors:[{name:"Blanc",hex:"#f4f4f2",photos:["creche-photo-1","creche-photo-2","creche-photo-3"]}],
-   sizes:[{cm:"9p",label:"Les 10 pièces",price:16}]},
+   sizes:[{cm:"9p",label:"Les 10 pièces",price:20}]},
   {id:"lourdes",slug:"statue-notre-dame-de-lourdes",name:"Notre-Dame de Lourdes",kind:"Mains jointes · chapelet",
    text:"Statue de Notre-Dame de Lourdes telle qu'elle est apparue à Bernadette : le voile tombant sur les épaules, les mains jointes, le chapelet glissé au bras et une rose à chaque pied, posée sur le rocher de la grotte.",
    colors:[
