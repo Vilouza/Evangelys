@@ -54,11 +54,12 @@ function enhanceModel(el,m){
   if(Object.keys(links).length){buy.target="_blank";buy.rel="noopener";buy.textContent="Acheter";}
   const lots=LOTS[m.id],qtyBlock=el.querySelector(".qty-block"),qtysEl=el.querySelector(".qtys"),qtyLabel=el.querySelector(".qty-label"),hint=el.querySelector(".hint");
   let qty=1;
-  const sizesEl=el.querySelector(".sizes:not(.qtys)"),sizeLabel=el.querySelector(".size-label"),priceEl=el.querySelector(".price");
+  const sizesEl=el.querySelector(".sizes:not(.qtys)"),sizeLabel=el.querySelector(".size-label"),priceEl=el.querySelector(".price"),reassure=el.querySelector(".reassure-price");
   let size=m.sizes[0];
   function refresh(){
     const n=lots?qty:1,total=lotPrice(size.price,n);
     priceEl.innerHTML=n>1?`${total} € <s>${size.price*n} €</s>`:`${total} €`;
+    if(reassure) reassure.textContent=`${total} € + 3,90 € de livraison`;
     buy.href=(n>1?lots[size.cm][n]:links[size.cm])||`${ROOT}#commander`;
     if(qtyLabel) qtyLabel.textContent=n>1?`${n} Vierges`:"1 Vierge";
     if(qtysEl) [...qtysEl.children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n));
