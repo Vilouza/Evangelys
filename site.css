@@ -154,6 +154,25 @@ html.js .static-specs{display:none}
 #colombes .thumbs button{aspect-ratio:4/3;width:80px}
 #creche .thumbs button img,
 #colombes .thumbs button img{object-fit:cover}
-#exvoto .frame{background:none}
-#exvoto .frame::after{display:none}
-#exvoto .frame img{object-fit:cover}
+#crecheor .frame{aspect-ratio:16/9;background:none}
+#crecheor .frame::after{display:none}
+#crecheor .frame img{object-fit:cover}
+#crecheor .thumbs button{aspect-ratio:16/9;width:96px}
+#crecheor .thumbs button img{object-fit:cover}
+#exvoto .frame,
+#enfant .frame,
+#coeur .frame,
+#marie22 .frame{background:none}
+#exvoto .frame::after,
+#enfant .frame::after,
+#coeur .frame::after,
+#marie22 .frame::after{display:none}
+#exvoto .frame img,
+#enfant .frame img,
+#coeur .frame img,
+#marie22 .frame img{object-fit:cover}
+#phospho .frame{aspect-ratio:1/1;background:none}
+#phospho .frame::after{display:none}
+#phospho .frame img{object-fit:cover}
+#phospho .thumbs button{aspect-ratio:1/1}
+#phospho .thumbs button img{object-fit:cover}
