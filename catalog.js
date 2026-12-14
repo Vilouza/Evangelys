@@ -2,7 +2,7 @@
 const CONTACT="contact@evangelys.fr";
 const ROOT=window.EVANGELYS_ROOT||"";
 const STRIPE={
-  creche:{"9p":"https://buy.stripe.com/cNidR80Ap8vt1BZ0e4gUM00"},
+  creche:{"9p":"https://buy.stripe.com/bJe8wO4QF6nl5SfaSIgUM0m"},
   lourdes:{9:"https://buy.stripe.com/28E9ASaaZ3b9fsP5yogUM01",12:"https://buy.stripe.com/7sY28q5UJbHFfsP9OEgUM02",15:"https://buy.stripe.com/3cI4gy2Ix2750xV6CsgUM03"},
   miraculeuse:{9:"https://buy.stripe.com/00wbJ03MBh1Z0xVd0QgUM04",12:"https://buy.stripe.com/4gM9ASfvj5jh6Wj4ukgUM05",15:"https://buy.stripe.com/bJe6oGgznfXVfsP9OEgUM06"},
   famille:{9:"https://buy.stripe.com/3cI14m6YN4fd4Obgd2gUM07",12:"https://buy.stripe.com/14AbJ02Ix9zxfsP0e4gUM08"},
@@ -39,7 +39,7 @@ const MODELS=[
   {id:"creche",slug:"creche-de-noel-9-pieces",name:"La crèche de Noël",kind:"10 pièces",
    text:"Une crèche de Noël moderne en 10 pièces : l'arche à l'étoile, Joseph, Marie, l'Enfant dans sa mangeoire, l'âne, le bœuf et les trois Rois mages et leur dromadaire. Des formes simples et douces, toutes en blanc, pour une crèche moderne sur une étagère ou une cheminée.",
    colors:[{name:"Blanc",hex:"#f4f4f2",photos:["creche-photo-1","creche-photo-2","creche-photo-3"]}],
-   sizes:[{cm:"9p",label:"Les 10 pièces",price:16}]},
+   sizes:[{cm:"9p",label:"Les 10 pièces",price:30}]},
   {id:"lourdes",slug:"statue-notre-dame-de-lourdes",name:"Notre-Dame de Lourdes",kind:"Mains jointes · chapelet",
    text:"Statue de Notre-Dame de Lourdes telle qu'elle est apparue à Bernadette : le voile tombant sur les épaules, les mains jointes, le chapelet glissé au bras et une rose à chaque pied, posée sur le rocher de la grotte.",
    colors:[
@@ -72,7 +72,7 @@ const MODELS=[
    colors:[{name:"Blanc",hex:"#f4f4f2",photos:["colombes-1","colombes-2","colombes-3","colombes-4"]}],
    sizes:[{cm:10,label:"10 cm chacune",price:14}]},
   {id:"crecheor",slug:"creche-de-noel-doree",name:"Crèche de Noël dorée",kind:"10 pièces · dorée",
-   text:"Une crèche de Noël moderne en 10 pièces, finition dorée : l'arche à l'étoile, Joseph, Marie, l'Enfant dans sa mangeoire, l'âne, le bœuf, les trois Rois mages et leur dromadaire. Des formes simples et lumineuses, pour une étagère ou une table de fête. Expédition sous 2-3 jours.",
+   text:"Une crèche de Noël moderne en 10 pièces, finition dorée : l'arche à l'étoile, Joseph, Marie, l'Enfant dans sa mangeoire, l'âne, le bœuf, les trois Rois mages et leur dromadaire. Des formes simples et lumineuses, pour une étagère ou une table de fête.",
    colors:[{name:"Doré",hex:"#d8a542",photos:["creche-doree-1","creche-doree-2","creche-doree-3"]}],
    sizes:[{cm:"10p",label:"Les 10 pièces",price:35}]},
   {id:"enfant",slug:"statue-vierge-a-l-enfant",name:"La Vierge à l'Enfant",kind:"Couronnée · blanche et dorée",
@@ -97,12 +97,13 @@ function enhanceModel(el,m){
   const buy=el.querySelector("a.cta"),links=STRIPE[m.id]||{};
   const lots=LOTS[m.id],qtyBlock=el.querySelector(".qty-block"),qtysEl=el.querySelector(".qtys"),qtyLabel=el.querySelector(".qty-label"),hint=el.querySelector(".hint");
   let qty=1;
-  const sizesEl=el.querySelector(".sizes:not(.qtys)"),sizeLabel=el.querySelector(".size-label"),priceEl=el.querySelector(".price");
+  const sizesEl=el.querySelector(".sizes:not(.qtys)"),sizeLabel=el.querySelector(".size-label"),priceEl=el.querySelector(".price"),reassure=el.querySelector(".reassure-price");
   let size=m.sizes[0];
   let current=m.colors[0];
   function refresh(){
     const n=lots?qty:1,total=lotPrice(size.price,n);
     priceEl.innerHTML=n>1?`${total} € <s>${size.price*n} €</s>`:`${total} €`;
+    if(reassure) reassure.textContent=`${total} € + 3,90 € de livraison`;
     const colorLinks=STRIPE_COLOR[m.id]&&STRIPE_COLOR[m.id][current.name];
     const sized=colorLinks?colorLinks[size.cm]:links[size.cm];
     const pay=(n>1?lots[size.cm][n]:sized)||"";

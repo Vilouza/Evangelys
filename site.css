@@ -82,6 +82,10 @@ section{padding-block:48px}
 .info .ship b{color:var(--ink);font-weight:600;letter-spacing:.02em}
 .info .hint{font-size:.8rem;margin-top:-6px}
 .buy-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.buy-main{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.buy-row .reassure{margin:0;display:grid;gap:1px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--glow);font-size:.8125rem;line-height:1.35;color:var(--muted)}
+.buy-row .reassure span{white-space:nowrap}
+.buy-row .reassure .reassure-price{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 .buy-row .ask{color:var(--muted);font-size:.9rem}
 .info .price s{font-size:1.1rem;color:var(--muted);margin-left:8px;text-decoration-thickness:1px}
 .info .price{font:400 2rem/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}

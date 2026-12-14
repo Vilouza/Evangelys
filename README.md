@@ -1,12 +1,12 @@
 # Evangelys
 
-Site vitrine d'Evangelys (evangelys.fr) : Vierges, Sacré-Cœur, Vierge à l'Enfant, Sainte Famille, crèches de Noël, ex-voto Cœur Sacré et colombes murales.
+Site vitrine d'Evangelys (evangelys.fr) : Vierges de Lourdes, Vierges Miraculeuses, Sainte Famille et crèche de Noël imprimées à la pièce.
 
 Site statique publié avec GitHub Pages.
 
 - `index.html` : la page, avec la liste des modèles, couleurs, tailles et prix dans le script en bas (`MODELS`, `STD`).
-- `STRIPE` (en haut du script de `catalog.js`) : lien de paiement de chaque modèle et de chaque taille. Vide = le bouton mène au formulaire de commande par e-mail. `STRIPE_COLOR` donne un lien différent selon la couleur (ex-voto blanc et doré).
-- `cut/` : photos des modèles. Les statues détourées sont en 900 × 1200, fond transparent. Les photos d'ambiance (crèche, ex-voto, colombes) gardent leur cadre.
+- `STRIPE` (en haut du script) : lien de paiement de chaque modèle. Vide = le bouton mène au formulaire de commande par e-mail. `STRIPE_COLOR`, dans `catalog.js`, donne un lien différent selon la couleur de l'ex-voto.
+- `cut/` : photos détourées, toutes au même format (900 × 1200, fond transparent). Les photos d'ambiance (crèche, ex-voto, colombes, nouvelles statues) gardent leur cadre.
 - `partage.jpg` : image d'aperçu quand le lien est partagé sur les réseaux.
 - `CNAME` : relie le site au domaine evangelys.fr.
 
