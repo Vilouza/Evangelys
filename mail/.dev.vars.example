@@ -1,0 +1,6 @@
+STRIPE_SECRET_KEY=sk_test_remplacer
+STRIPE_WEBHOOK_SECRET=whsec_remplacer
+RESEND_API_KEY=re_remplacer
+SHIP_SECRET=remplacer
+# Tant que cette ligne est là, aucun mail ne part vers un client.
+MAIL_SINK=contact@evangelys.fr

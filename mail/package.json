@@ -1,0 +1,19 @@
+{
+  "name": "evangelys-mails",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "types": "wrangler types",
+    "check": "wrangler types && tsc --noEmit",
+    "dev": "wrangler dev",
+    "dry": "wrangler deploy --dry-run",
+    "preview": "vitest run test/render-preview.test.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251215.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.54.0"
+  }
+}

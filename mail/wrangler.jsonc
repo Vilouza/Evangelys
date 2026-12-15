@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "evangelys-mails",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "9b3e2a4f2c50be270f6249ad6895e638",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 1 }
+  },
+  "secrets": {
+    "required": ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "RESEND_API_KEY", "SHIP_SECRET"]
+  },
+  "vars": {
+    "FROM_EMAIL": "contact@evangelys.fr",
+    "FROM_NAME": "Evangelys",
+    "MAIL_SINK": ""
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "LEDGER", "class_name": "MailLedger" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MailLedger"] }]
+}
