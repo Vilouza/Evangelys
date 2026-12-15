@@ -12,7 +12,8 @@ const STRIPE={
   enfant:{10:"https://buy.stripe.com/fZu4gydnbh1Z5Sff8YgUM0o",15:"https://buy.stripe.com/eVq3cu5UJ3b980n6CsgUM0p",20:"https://buy.stripe.com/00w7sK2Ix27594r8KAgUM0q",25:"https://buy.stripe.com/dRm5kCgzn6nlbczf8YgUM0r"},
   coeur:{10:"https://buy.stripe.com/00w8wOdnbh1Z94r6CsgUM0s",15:"https://buy.stripe.com/00w5kCdnbcLJdkH4ukgUM0t",20:"https://buy.stripe.com/14A9AS3MB6nl4ObaSIgUM0u",25:"https://buy.stripe.com/9B6dR83MB6nlfsP3qggUM0v"},
   phospho:{10:"https://buy.stripe.com/14AfZg0Ap275cgDd0QgUM0w",15:"https://buy.stripe.com/3cI9AS3MBfXV4Ob8KAgUM0x",20:"https://buy.stripe.com/5kQ3cufvjdPN80n5yogUM0y",25:"https://buy.stripe.com/8x29AS6YN6nldkHgd2gUM0z"},
-  marie22:{22:"https://buy.stripe.com/bJe7sKerf131a8ve4UgUM0A"}
+  marie22:{22:"https://buy.stripe.com/bJe7sKerf131a8ve4UgUM0A"},
+  grande:{40:"https://buy.stripe.com/7sY14m6YN3b9dkH8KAgUM0E",50:"https://buy.stripe.com/eVq9ASerfaDB1BZe4UgUM0F"}
 };
 /* Lien propre à une couleur : l'ex-voto blanc et l'ex-voto doré. */
 const STRIPE_COLOR={
@@ -90,7 +91,12 @@ const MODELS=[
   {id:"marie22",slug:"statue-vierge-marie-22-cm",name:"Vierge Marie, 22 cm",kind:"Mains jointes · grand format",
    text:"Statue de la Vierge Marie, les mains jointes, inspirée de Notre-Dame de Lourdes. Le voile et la robe descendent en plis doux jusqu'au socle. Finition blanche, 22 cm. Elle trouve sa place dans un coin prière, sur une étagère ou une table de chevet. Un cadeau de baptême ou de communion. Expédition sous 2-3 jours.",
    colors:[{name:"Blanc",hex:"#f4f4f2",photos:["marie22-1","marie22-2"]}],
-   sizes:[{cm:22,price:25}]}
+   sizes:[{cm:22,price:25}]},
+  {id:"grande",slug:"grande-vierge-de-lourdes",name:"Grande Vierge de Lourdes",kind:"Mains jointes · grand format",
+   text:"Une statue de Notre-Dame de Lourdes en grand format, imprimée en 3D et finie à la main. Blanche, les mains jointes, elle prend place dans un oratoire, une entrée, un jardin d'intérieur ou une chapelle. Fabriquée à la commande.",
+   freeShipping:true,
+   colors:[{name:"Blanc",hex:"#f4f4f2",photos:["grande-lourdes-1","grande-lourdes-2","grande-lourdes-3"]}],
+   sizes:[{cm:40,price:60},{cm:50,price:70}]}
 ];
 
 function enhanceModel(el,m){
@@ -103,7 +109,7 @@ function enhanceModel(el,m){
   function refresh(){
     const n=lots?qty:1,total=lotPrice(size.price,n);
     priceEl.innerHTML=n>1?`${total} € <s>${size.price*n} €</s>`:`${total} €`;
-    if(reassure) reassure.textContent=`${total} € + 3,90 € de livraison`;
+    if(reassure) reassure.textContent=m.freeShipping?`${total} €, livraison offerte`:`${total} € + 3,90 € de livraison`;
     const colorLinks=STRIPE_COLOR[m.id]&&STRIPE_COLOR[m.id][current.name];
     const sized=colorLinks?colorLinks[size.cm]:links[size.cm];
     const pay=(n>1?lots[size.cm][n]:sized)||"";
