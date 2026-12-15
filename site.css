@@ -183,3 +183,45 @@ html.js .static-specs{display:none}
 #phospho .frame img{object-fit:cover}
 #phospho .thumbs button{aspect-ratio:1/1}
 #phospho .thumbs button img{object-fit:cover}
+
+/* Avis clients */
+.reviews{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px}
+.reviews-intro p{margin:12px 0 0;font-size:.9rem}
+.reviews-intro a{color:var(--muted)}
+.reviews-intro a:hover{color:var(--marial)}
+.review-list{list-style:none;margin:0;padding:0}
+.review{padding-block:22px}
+.review:first-child{padding-top:0}
+.review:last-child{padding-bottom:0}
+.review+.review{border-top:1px solid var(--line)}
+.review blockquote,.review-note blockquote{margin:0}
+.review blockquote p,.review-note blockquote p{margin:0;font:400 1.12rem/1.45 var(--display);color:var(--ink);text-wrap:pretty;max-width:36rem}
+.review blockquote p::before,.review-note blockquote p::before{content:"«\00a0"}
+.review blockquote p::after,.review-note blockquote p::after{content:"\00a0»"}
+.review-by{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:8px 12px;margin:10px 0 0;padding:0;border:0;font-size:.9rem;color:var(--muted)}
+.review-name{color:var(--ink);font-weight:500}
+.review-by time::before{content:"·\00a0"}
+.stars{color:var(--gilt);letter-spacing:.14em;font-size:.9rem;line-height:1}
+.stars-off{opacity:.3}
+.review-item{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+.review-item a{color:inherit;text-decoration:none}
+.review-item a:hover{color:var(--marial)}
+.review-note{margin:0;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.review-note .review-by{margin-top:8px;font-size:.85rem}
+.review-note .review-item,.review-note .review-source{font-size:.85rem;color:var(--muted);max-width:36rem}
+.review-note .review-source{margin:2px 0 0}
+.review-note .review-source a{color:var(--muted)}
+.review-note .review-source a:hover{color:var(--marial)}
+
+/* Commandes personnalisées */
+.custom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin:0 0 48px;padding:28px 32px;background:var(--niche);border-left:2px solid var(--gilt)}
+.custom div{flex:1;min-width:min(100%,28rem)}
+.custom p{margin:10px 0 0;color:var(--muted);max-width:40rem}
+.custom .cta{flex:0 0 auto}
+.custom-reminder{border-top:1px solid var(--line);padding-block:28px 4px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.custom-reminder p{margin:0;color:var(--muted);max-width:40rem}
+.custom-reminder a{font-weight:500;white-space:nowrap}
+@media (max-width:760px){
+  .reviews{grid-template-columns:minmax(0,1fr);gap:24px}
+  .custom{padding:22px 18px}
+}
