@@ -24,6 +24,7 @@ Pages produit (HTML statique, un dossier par fiche) :
 - `statue-lourdes-phosphorescente/`
 - `statue-vierge-marie-22-cm/`
 - `grande-vierge-de-lourdes/`
+- `buste-personnalise/`
 
 `catalog.js` : liste des modèles, couleurs, tailles, prix et liens Stripe, et le script qui enrichit les fiches (couleur, taille, lots). `site.css` : styles partagés.
 
