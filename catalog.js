@@ -5,7 +5,21 @@ const STRIPE={
   creche:{"9p":"https://buy.stripe.com/bJe8wO4QF6nl5SfaSIgUM0m"},
   lourdes:{9:"https://buy.stripe.com/28E9ASaaZ3b9fsP5yogUM01",12:"https://buy.stripe.com/7sY28q5UJbHFfsP9OEgUM02",15:"https://buy.stripe.com/3cI4gy2Ix2750xV6CsgUM03"},
   miraculeuse:{9:"https://buy.stripe.com/00wbJ03MBh1Z0xVd0QgUM04",12:"https://buy.stripe.com/4gM9ASfvj5jh6Wj4ukgUM05",15:"https://buy.stripe.com/bJe6oGgznfXVfsP9OEgUM06"},
-  famille:{9:"https://buy.stripe.com/3cI14m6YN4fd4Obgd2gUM07",12:"https://buy.stripe.com/14AbJ02Ix9zxfsP0e4gUM08"}
+  famille:{9:"https://buy.stripe.com/3cI14m6YN4fd4Obgd2gUM07",12:"https://buy.stripe.com/14AbJ02Ix9zxfsP0e4gUM08"},
+  exvoto:{15:"https://buy.stripe.com/4gM4gy2Ix7rp4Ob7GwgUM0B"},
+  colombes:{10:"https://buy.stripe.com/dRm9ASbf35jhgwTf8YgUM0D"},
+  crecheor:{"10p":"https://buy.stripe.com/cNieVc6YN5jhgwT0e4gUM0n"},
+  enfant:{10:"https://buy.stripe.com/fZu4gydnbh1Z5Sff8YgUM0o",15:"https://buy.stripe.com/eVq3cu5UJ3b980n6CsgUM0p",20:"https://buy.stripe.com/00w7sK2Ix27594r8KAgUM0q",25:"https://buy.stripe.com/dRm5kCgzn6nlbczf8YgUM0r"},
+  coeur:{10:"https://buy.stripe.com/00w8wOdnbh1Z94r6CsgUM0s",15:"https://buy.stripe.com/00w5kCdnbcLJdkH4ukgUM0t",20:"https://buy.stripe.com/14A9AS3MB6nl4ObaSIgUM0u",25:"https://buy.stripe.com/9B6dR83MB6nlfsP3qggUM0v"},
+  phospho:{10:"https://buy.stripe.com/14AfZg0Ap275cgDd0QgUM0w",15:"https://buy.stripe.com/3cI9AS3MBfXV4Ob8KAgUM0x",20:"https://buy.stripe.com/5kQ3cufvjdPN80n5yogUM0y",25:"https://buy.stripe.com/8x29AS6YN6nldkHgd2gUM0z"},
+  marie22:{22:"https://buy.stripe.com/bJe7sKerf131a8ve4UgUM0A"}
+};
+/* Lien propre à une couleur : l'ex-voto blanc et l'ex-voto doré. */
+const STRIPE_COLOR={
+  exvoto:{
+    "Blanc":{15:"https://buy.stripe.com/4gM4gy2Ix7rp4Ob7GwgUM0B"},
+    "Doré":{15:"https://buy.stripe.com/28E3cu96V6nl94rd0QgUM0C"}
+  }
 };
 /* Lots de Vierges : chaque Vierge en plus coûte 2 € de moins. */
 const LOTS={
@@ -46,24 +60,60 @@ const MODELS=[
   {id:"famille",slug:"statue-sainte-famille",name:"La Sainte Famille",kind:"Joseph, Marie et l'Enfant",
    text:"Statue de la Sainte Famille : Joseph et Marie penchés l'un vers l'autre, l'Enfant entre leurs mains. Des visages à peine esquissés, pour une statue douce et moderne qui trouve sa place partout.",
    colors:[{name:"Blanc",hex:"#f4f4f2",photos:["famille-studio","famille-troisquarts","famille-profil"]}],
-   sizes:[{cm:9,price:10},{cm:12,price:12}]}
+   sizes:[{cm:9,price:10},{cm:12,price:12}]},
+  {id:"exvoto",slug:"ex-voto-coeur-sacre",name:"Ex-voto Cœur Sacré",kind:"Décoration murale",
+   text:"Un cœur enflammé, entouré de rayons, à poser ou à accrocher au mur. Finition blanche ou dorée, 15 cm de haut. Il trouve sa place dans un coin prière, et se donne volontiers pour un baptême ou une communion. Expédition sous 2-3 jours.",
+   colors:[
+     {name:"Blanc",hex:"#f4f4f2",photos:["exvoto-1"]},
+     {name:"Doré",hex:"#d8a542",photos:["exvoto-dore-1","exvoto-dore-2"]}],
+   sizes:[{cm:15,price:12}]},
+  {id:"colombes",slug:"lot-de-3-colombes-murales",name:"Lot de 3 colombes murales",kind:"Décoration murale",
+   text:"Trois colombes à fixer au mur, 10 cm chacune, finition blanche. Elles s'alignent au-dessus d'un lit ou d'une commode, dans une chambre d'enfant ou près d'un coin prière. Un cadeau simple pour un baptême ou une communion. Expédition sous 2-3 jours.",
+   colors:[{name:"Blanc",hex:"#f4f4f2",photos:["colombes-1","colombes-2","colombes-3","colombes-4"]}],
+   sizes:[{cm:10,label:"10 cm chacune",price:14}]},
+  {id:"crecheor",slug:"creche-de-noel-doree",name:"Crèche de Noël dorée",kind:"10 pièces · dorée",
+   text:"Une crèche de Noël moderne en 10 pièces, finition dorée : l'arche à l'étoile, Joseph, Marie, l'Enfant dans sa mangeoire, l'âne, le bœuf, les trois Rois mages et leur dromadaire. Des formes simples et lumineuses, pour une étagère ou une table de fête.",
+   colors:[{name:"Doré",hex:"#d8a542",photos:["creche-doree-1","creche-doree-2","creche-doree-3"]}],
+   sizes:[{cm:"10p",label:"Les 10 pièces",price:35}]},
+  {id:"enfant",slug:"statue-vierge-a-l-enfant",name:"La Vierge à l'Enfant",kind:"Couronnée · blanche et dorée",
+   text:"La Vierge couronnée tient l'Enfant contre elle. Finition blanche et dorée : le manteau et le voile sont blancs, la couronne est dorée. De 10 à 25 cm, pour un coin prière ou un cadeau de baptême et de communion. Expédition sous 2-3 jours.",
+   colors:[{name:"Blanc et or",hex:"#f4f4f2",photos:["enfant-1"]}],
+   sizes:[{cm:10,price:15},{cm:15,price:22},{cm:20,price:29},{cm:25,price:36}]},
+  {id:"coeur",slug:"statue-sacre-coeur",name:"Le Sacré-Cœur de Jésus",kind:"Blanche et or",
+   text:"Statue du Sacré-Cœur : Jésus présente le cœur enflammé. Finition blanche et or, le cœur doré se détachant sur le manteau blanc. De 10 à 25 cm, pour un coin prière ou un cadeau de baptême, de communion ou de mariage. Expédition sous 2-3 jours.",
+   colors:[{name:"Blanc et or",hex:"#f4f4f2",photos:["coeur-1","coeur-2","coeur-3"]}],
+   sizes:[{cm:10,price:15},{cm:15,price:22},{cm:20,price:29},{cm:25,price:36}]},
+  {id:"phospho",slug:"statue-lourdes-phosphorescente",name:"Notre-Dame de Lourdes phosphorescente",kind:"Veilleuse · bleu clair",
+   text:"Notre-Dame de Lourdes en bleu clair, les mains jointes. Le jour, une statue lumineuse ; la nuit, elle brille doucement et veille sur la chambre. De 10 à 25 cm, pour une table de chevet ou une chambre d'enfant. Expédition sous 2-3 jours.",
+   colors:[{name:"Bleu clair",hex:"#7ec8e3",photos:["phospho-1","phospho-2"]}],
+   sizes:[{cm:10,price:15},{cm:15,price:22},{cm:20,price:29},{cm:25,price:36}]},
+  {id:"marie22",slug:"statue-vierge-marie-22-cm",name:"Vierge Marie, 22 cm",kind:"Mains jointes · grand format",
+   text:"Statue de la Vierge Marie, les mains jointes, inspirée de Notre-Dame de Lourdes. Le voile et la robe descendent en plis doux jusqu'au socle. Finition blanche, 22 cm. Elle trouve sa place dans un coin prière, sur une étagère ou une table de chevet. Un cadeau de baptême ou de communion. Expédition sous 2-3 jours.",
+   colors:[{name:"Blanc",hex:"#f4f4f2",photos:["marie22-1","marie22-2"]}],
+   sizes:[{cm:22,price:25}]}
 ];
 
 function enhanceModel(el,m){
   const buy=el.querySelector("a.cta"),links=STRIPE[m.id]||{};
-  if(Object.keys(links).length){buy.target="_blank";buy.rel="noopener";buy.textContent="Acheter";}
   const lots=LOTS[m.id],qtyBlock=el.querySelector(".qty-block"),qtysEl=el.querySelector(".qtys"),qtyLabel=el.querySelector(".qty-label"),hint=el.querySelector(".hint");
   let qty=1;
   const sizesEl=el.querySelector(".sizes:not(.qtys)"),sizeLabel=el.querySelector(".size-label"),priceEl=el.querySelector(".price"),reassure=el.querySelector(".reassure-price");
   let size=m.sizes[0];
+  let current=m.colors[0];
   function refresh(){
     const n=lots?qty:1,total=lotPrice(size.price,n);
     priceEl.innerHTML=n>1?`${total} € <s>${size.price*n} €</s>`:`${total} €`;
     if(reassure) reassure.textContent=`${total} € + 3,90 € de livraison`;
-    buy.href=(n>1?lots[size.cm][n]:links[size.cm])||`${ROOT}#commander`;
+    const colorLinks=STRIPE_COLOR[m.id]&&STRIPE_COLOR[m.id][current.name];
+    const sized=colorLinks?colorLinks[size.cm]:links[size.cm];
+    const pay=(n>1?lots[size.cm][n]:sized)||"";
+    buy.href=pay||`${ROOT}#commander`;
+    if(pay){buy.target="_blank";buy.rel="noopener";buy.textContent="Acheter";}
+    else{buy.removeAttribute("target");buy.removeAttribute("rel");}
     if(qtyLabel) qtyLabel.textContent=n>1?`${n} Vierges`:"1 Vierge";
     if(qtysEl) [...qtysEl.children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n));
-    if(hint&&m.colors.length>1&&links[size.cm]){hint.hidden=false;hint.textContent=n>1?"Vous choisirez la couleur de chaque Vierge sur la page de paiement : vous pouvez les varier.":"Vous choisirez la couleur sur la page de paiement.";}
+    if(hint&&m.colors.length>1&&links[size.cm]&&!STRIPE_COLOR[m.id]){hint.hidden=false;hint.textContent=n>1?"Vous choisirez la couleur de chaque Vierge sur la page de paiement : vous pouvez les varier.":"Vous choisirez la couleur sur la page de paiement.";}
+    else if(hint) hint.hidden=true;
   }
   if(lots&&qtyBlock&&qtysEl){
     qtyBlock.hidden=false;
@@ -87,7 +137,6 @@ function enhanceModel(el,m){
   }
   const img=el.querySelector(".frame img"),thumbs=el.querySelector(".thumbs"),
         chips=el.querySelector(".chips"),label=el.querySelector(".label b");
-  let current=m.colors[0];
   function show(color,i){
     current=color;
     img.src=src(color.photos[i]);
@@ -103,6 +152,7 @@ function enhanceModel(el,m){
         b.onclick=()=>show(color,j);thumbs.appendChild(b);
       });
     }
+    refresh();
   }
   if(chips){
     chips.innerHTML="";
