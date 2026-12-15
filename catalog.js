@@ -13,7 +13,8 @@ const STRIPE={
   coeur:{10:"https://buy.stripe.com/00w8wOdnbh1Z94r6CsgUM0s",15:"https://buy.stripe.com/00w5kCdnbcLJdkH4ukgUM0t",20:"https://buy.stripe.com/14A9AS3MB6nl4ObaSIgUM0u",25:"https://buy.stripe.com/9B6dR83MB6nlfsP3qggUM0v"},
   phospho:{10:"https://buy.stripe.com/14AfZg0Ap275cgDd0QgUM0w",15:"https://buy.stripe.com/3cI9AS3MBfXV4Ob8KAgUM0x",20:"https://buy.stripe.com/5kQ3cufvjdPN80n5yogUM0y",25:"https://buy.stripe.com/8x29AS6YN6nldkHgd2gUM0z"},
   marie22:{22:"https://buy.stripe.com/bJe7sKerf131a8ve4UgUM0A"},
-  grande:{40:"https://buy.stripe.com/7sY14m6YN3b9dkH8KAgUM0E",50:"https://buy.stripe.com/eVq9ASerfaDB1BZe4UgUM0F"}
+  grande:{40:"https://buy.stripe.com/7sY14m6YN3b9dkH8KAgUM0E",50:"https://buy.stripe.com/eVq9ASerfaDB1BZe4UgUM0F"},
+  buste:{15:"https://buy.stripe.com/4gMeVc6YNfXV0xV5yogUM0G"}
 };
 /* Lien propre à une couleur : l'ex-voto blanc et l'ex-voto doré. */
 const STRIPE_COLOR={
@@ -33,7 +34,7 @@ const LOTS={
 };
 const lotPrice=(base,n)=>base*n-2*(n-1);
 const lab=z=>z.label||`${z.cm} cm`;
-const src=p=>`${ROOT}cut/${p}.webp`;
+const src=p=>`${ROOT}cut/${/\.(webp|jpe?g|png)$/i.test(p)?p:p+".webp"}`;
 const pageHref=slug=>`${ROOT}${slug}/`;
 
 const MODELS=[
@@ -96,7 +97,19 @@ const MODELS=[
    text:"Une statue de Notre-Dame de Lourdes en grand format, imprimée en 3D et finie à la main. Blanche, les mains jointes, elle prend place dans un oratoire, une entrée, un jardin d'intérieur ou une chapelle. Fabriquée à la commande.",
    freeShipping:true,
    colors:[{name:"Blanc",hex:"#f4f4f2",photos:["grande-lourdes-1","grande-lourdes-2","grande-lourdes-3"]}],
-   sizes:[{cm:40,price:60},{cm:50,price:70}]}
+   sizes:[{cm:40,price:60},{cm:50,price:70}]},
+  {id:"buste",slug:"buste-personnalise",name:"Buste personnalisé avec Jésus d'après votre photo",kind:"15 cm · d'après votre photo",
+   text:"Offrez un souvenir unique : nous réalisons un buste où Jésus serre dans ses bras la personne de votre choix, d'après votre photo. Idéal en hommage à un proche disparu, pour une première communion, un baptême ou un anniversaire.",
+   colors:[{name:"Blanc",hex:"#f4f4f2",photos:["1-affiche-dame.jpg","2-photo-dame.jpg","3-buste-dame.jpg","4-affiche-garcon.jpg","5-photo-garcon.jpg","6-buste-garcon.jpg"],
+     alts:[
+       "Affiche : photo d'une dame à côté du buste blanc où Jésus la serre dans ses bras",
+       "Portrait d'une dame, de face",
+       "Buste blanc où Jésus serre une dame dans ses bras",
+       "Affiche : photo d'un garçon à côté du buste blanc où Jésus le serre dans ses bras",
+       "Portrait d'un garçon, de face",
+       "Buste blanc où Jésus serre un garçon dans ses bras"
+     ]}],
+   sizes:[{cm:15,price:75}]}
 ];
 
 function enhanceModel(el,m){
@@ -153,7 +166,7 @@ function enhanceModel(el,m){
       thumbs.innerHTML="";thumbs.hidden=color.photos.length<2;
       color.photos.forEach((p,j)=>{
         const b=document.createElement("button");b.type="button";
-        b.setAttribute("aria-label",`Vue ${j+1}`);b.setAttribute("aria-pressed",j===i);
+        b.setAttribute("aria-label",(color.alts&&color.alts[j])||`Vue ${j+1}`);b.setAttribute("aria-pressed",j===i);
         b.innerHTML=`<img src="${src(p)}" alt="" loading="lazy">`;
         b.onclick=()=>show(color,j);thumbs.appendChild(b);
       });
@@ -181,6 +194,7 @@ function enhanceModel(el,m){
 }
 
 function photoAlt(m,color,i){
+  if(color.alts&&color.alts[i]) return color.alts[i];
   const view=color.photos.length>1?`, vue ${i+1}`:"";
   return `${m.name}, ${color.name.toLowerCase()}${view}`;
 }

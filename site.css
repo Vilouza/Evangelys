@@ -183,6 +183,10 @@ html.js .static-specs{display:none}
 #phospho .frame img{object-fit:cover}
 #phospho .thumbs button{aspect-ratio:1/1}
 #phospho .thumbs button img{object-fit:cover}
+#buste .frame{background:var(--niche)}
+#buste .frame::after{display:none}
+#buste .frame img,
+#buste .thumbs button img{object-fit:contain}
 
 /* Avis clients */
 .reviews{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px}
@@ -221,6 +225,12 @@ html.js .static-specs{display:none}
 .custom-reminder{border-top:1px solid var(--line);padding-block:28px 4px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
 .custom-reminder p{margin:0;color:var(--muted);max-width:40rem}
 .custom-reminder a{font-weight:500;white-space:nowrap}
+.steps{border-top:1px solid var(--line);padding-block:40px 8px;display:grid;gap:16px}
+.steps h2{font:400 1.5rem/1.2 var(--display);margin:0}
+.steps ol{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:step}
+.steps li{position:relative;padding-left:2.75rem;color:var(--muted);max-width:40rem}
+.steps li::before{counter-increment:step;content:counter(step) ".";position:absolute;left:0;top:0;font:400 1.35rem/1.6 var(--display);color:var(--ink)}
+.steps p{margin:0;color:var(--muted);max-width:40rem}
 @media (max-width:760px){
   .reviews{grid-template-columns:minmax(0,1fr);gap:24px}
   .custom{padding:22px 18px}
