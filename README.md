@@ -18,3 +18,5 @@ Pages produit (HTML statique, un dossier par fiche) :
 - `statue-sainte-famille/`
 
 `catalog.js` : liste des modèles, couleurs, tailles, prix et liens Stripe, et le script qui enrichit les fiches (couleur, taille, lots). `site.css` : styles partagés.
+
+`mail/` : Worker Cloudflare qui envoie le mail de confirmation (webhook Stripe) et le mail de suivi Mondial Relay. Le site statique ne change pas. Les étapes de mise en service sont dans `mail/README.md`.
