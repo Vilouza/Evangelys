@@ -92,7 +92,6 @@ const MODELS=[
    colors:[
      {name:"Blanc",hex:"#f4f4f2",photos:["double-couronne-blanc-1","double-couronne-blanc-2","double-couronne-blanc-3"]},
      {name:"Blanc & couronnes or",hex:"#d8a542",swatch:"linear-gradient(135deg,#f7f4ee 42%,#d8a542 58%)",
-      /* double-couronne-or-1..3.webp : mêmes vues que le blanc, en attendant les clichés dorés. */
       photos:["double-couronne-or-1","double-couronne-or-2","double-couronne-or-3"],
       cms:[10,15,20,25],
       note:"Les tailles de 40 à 70 cm sont proposées en blanc uniquement, avec la livraison offerte."}],
