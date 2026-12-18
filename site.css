@@ -167,17 +167,20 @@ html.js .static-specs{display:none}
 #enfant .frame,
 #coeur .frame,
 #marie22 .frame,
-#grande .frame{background:none}
+#grande .frame,
+#double-couronne .frame{background:none}
 #exvoto .frame::after,
 #enfant .frame::after,
 #coeur .frame::after,
 #marie22 .frame::after,
-#grande .frame::after{display:none}
+#grande .frame::after,
+#double-couronne .frame::after{display:none}
 #exvoto .frame img,
 #enfant .frame img,
 #coeur .frame img,
 #marie22 .frame img,
-#grande .frame img{object-fit:cover}
+#grande .frame img,
+#double-couronne .frame img{object-fit:cover}
 #phospho .frame{aspect-ratio:1/1;background:none}
 #phospho .frame::after{display:none}
 #phospho .frame img{object-fit:cover}

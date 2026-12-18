@@ -10,17 +10,23 @@ const STRIPE={
   colombes:{10:"https://buy.stripe.com/dRm9ASbf35jhgwTf8YgUM0D"},
   crecheor:{"10p":"https://buy.stripe.com/cNieVc6YN5jhgwT0e4gUM0n"},
   enfant:{10:"https://buy.stripe.com/fZu4gydnbh1Z5Sff8YgUM0o",15:"https://buy.stripe.com/eVq3cu5UJ3b980n6CsgUM0p",20:"https://buy.stripe.com/00w7sK2Ix27594r8KAgUM0q",25:"https://buy.stripe.com/dRm5kCgzn6nlbczf8YgUM0r"},
+  "double-couronne":{10:"https://buy.stripe.com/00w8wObf3131eoL3qggUM0H",15:"https://buy.stripe.com/8x25kCdnbbHFdkH2mcgUM0I",20:"https://buy.stripe.com/eVq7sKfvjeTRcgD3qggUM0J",25:"https://buy.stripe.com/fZufZg0ApdPN6Wjf8YgUM0K",40:"https://buy.stripe.com/14A14m2Ix7rp3K73qggUM0P",50:"https://buy.stripe.com/28E14mfvjcLJcgD7GwgUM0Q",60:"https://buy.stripe.com/eVqfZggzndPNbcz7GwgUM0R",70:"https://buy.stripe.com/eVq28q82RfXV4Ob2mcgUM0S"},
   coeur:{10:"https://buy.stripe.com/00w8wOdnbh1Z94r6CsgUM0s",15:"https://buy.stripe.com/00w5kCdnbcLJdkH4ukgUM0t",20:"https://buy.stripe.com/14A9AS3MB6nl4ObaSIgUM0u",25:"https://buy.stripe.com/9B6dR83MB6nlfsP3qggUM0v"},
   phospho:{10:"https://buy.stripe.com/14AfZg0Ap275cgDd0QgUM0w",15:"https://buy.stripe.com/3cI9AS3MBfXV4Ob8KAgUM0x",20:"https://buy.stripe.com/5kQ3cufvjdPN80n5yogUM0y",25:"https://buy.stripe.com/8x29AS6YN6nldkHgd2gUM0z"},
   marie22:{22:"https://buy.stripe.com/bJe7sKerf131a8ve4UgUM0A"},
   grande:{40:"https://buy.stripe.com/7sY14m6YN3b9dkH8KAgUM0E",50:"https://buy.stripe.com/eVq9ASerfaDB1BZe4UgUM0F"},
   buste:{15:"https://buy.stripe.com/4gMeVc6YNfXV0xV5yogUM0G"}
 };
-/* Lien propre à une couleur : l'ex-voto blanc et l'ex-voto doré. */
+/* Lien propre à une couleur : l'ex-voto, et la Vierge double couronne
+   (les 40–70 cm n'existent qu'en blanc). */
 const STRIPE_COLOR={
   exvoto:{
     "Blanc":{15:"https://buy.stripe.com/4gM4gy2Ix7rp4Ob7GwgUM0B"},
     "Doré":{15:"https://buy.stripe.com/28E3cu96V6nl94rd0QgUM0C"}
+  },
+  "double-couronne":{
+    "Blanc":{10:"https://buy.stripe.com/00w8wObf3131eoL3qggUM0H",15:"https://buy.stripe.com/8x25kCdnbbHFdkH2mcgUM0I",20:"https://buy.stripe.com/eVq7sKfvjeTRcgD3qggUM0J",25:"https://buy.stripe.com/fZufZg0ApdPN6Wjf8YgUM0K",40:"https://buy.stripe.com/14A14m2Ix7rp3K73qggUM0P",50:"https://buy.stripe.com/28E14mfvjcLJcgD7GwgUM0Q",60:"https://buy.stripe.com/eVqfZggzndPNbcz7GwgUM0R",70:"https://buy.stripe.com/eVq28q82RfXV4Ob2mcgUM0S"},
+    "Blanc & couronnes or":{10:"https://buy.stripe.com/00w9AS4QF6nlgwT1i8gUM0L",15:"https://buy.stripe.com/3cI8wO4QFfXVbcz7GwgUM0M",20:"https://buy.stripe.com/28E4gycj7aDBbcz1i8gUM0N",25:"https://buy.stripe.com/7sY00i1Et1314Ob5yogUM0O"}
   }
 };
 /* Lots de Vierges : chaque Vierge en plus coûte 2 € de moins. */
@@ -81,6 +87,16 @@ const MODELS=[
    text:"La Vierge couronnée tient l'Enfant contre elle. Finition blanche et dorée : le manteau et le voile sont blancs, la couronne est dorée. De 10 à 25 cm, pour un coin prière ou un cadeau de baptême et de communion. Expédition sous 2-3 jours.",
    colors:[{name:"Blanc et or",hex:"#f4f4f2",photos:["enfant-1"]}],
    sizes:[{cm:10,price:15},{cm:15,price:22},{cm:20,price:29},{cm:25,price:36}]},
+  {id:"double-couronne",slug:"statue-vierge-a-l-enfant-double-couronne",name:"La Vierge à l'Enfant double couronne",kind:"Socle rond · blanc ou couronnes dorées",
+   text:"La Vierge Marie porte l'Enfant Jésus, tous deux couronnés, sur un socle rond épuré. Finition blanc ivoire mat, ou blanc avec les couronnes de Marie et de Jésus dorées. En blanc, de 10 à 70 cm, livraison offerte de 40 à 70 cm. Avec les couronnes dorées, de 10 à 25 cm. Fabriquée sur commande dans le Tarn, expédition sous 2-3 jours.",
+   colors:[
+     {name:"Blanc",hex:"#f4f4f2",photos:["double-couronne-blanc-1","double-couronne-blanc-2","double-couronne-blanc-3"]},
+     {name:"Blanc & couronnes or",hex:"#d8a542",swatch:"linear-gradient(135deg,#f7f4ee 42%,#d8a542 58%)",
+      /* double-couronne-or-1..3.webp : mêmes vues que le blanc, en attendant les clichés dorés. */
+      photos:["double-couronne-or-1","double-couronne-or-2","double-couronne-or-3"],
+      cms:[10,15,20,25],
+      note:"Les tailles de 40 à 70 cm sont proposées en blanc uniquement, avec la livraison offerte."}],
+   sizes:[{cm:10,price:15},{cm:15,price:22},{cm:20,price:29},{cm:25,price:36},{cm:40,price:60,freeShipping:true},{cm:50,price:70,freeShipping:true},{cm:60,price:80,freeShipping:true},{cm:70,price:90,freeShipping:true}]},
   {id:"coeur",slug:"statue-sacre-coeur",name:"Le Sacré-Cœur de Jésus",kind:"Blanche et or",
    text:"Statue du Sacré-Cœur : Jésus présente le cœur enflammé. Finition blanche et or, le cœur doré se détachant sur le manteau blanc. De 10 à 25 cm, pour un coin prière ou un cadeau de baptême, de communion ou de mariage. Expédition sous 2-3 jours.",
    colors:[{name:"Blanc et or",hex:"#f4f4f2",photos:["coeur-1","coeur-2","coeur-3"]}],
@@ -119,10 +135,33 @@ function enhanceModel(el,m){
   const sizesEl=el.querySelector(".sizes:not(.qtys)"),sizeLabel=el.querySelector(".size-label"),priceEl=el.querySelector(".price"),reassure=el.querySelector(".reassure-price");
   let size=m.sizes[0];
   let current=m.colors[0];
+  /* cms, sur une couleur, limite les tailles proposées (ex. couronnes or : 10 à 25 cm). */
+  function sizesFor(color){
+    if(color&&color.cms) return m.sizes.filter(s=>color.cms.some(cm=>String(cm)===String(s.cm)));
+    return m.sizes;
+  }
   function refresh(){
+    const allowed=sizesFor(current);
+    if(!allowed.some(s=>String(s.cm)===String(size.cm))) size=allowed.find(s=>s.cm===25)||allowed[allowed.length-1];
+    if(sizesEl){
+      [...sizesEl.children].forEach(b=>{
+        const ok=allowed.some(s=>String(s.cm)===String(b.dataset.cm));
+        b.hidden=!ok;
+        b.disabled=!ok;
+        b.setAttribute("aria-pressed",ok&&String(b.dataset.cm)===String(size.cm));
+      });
+    }
+    if(sizeLabel) sizeLabel.textContent=lab(size);
     const n=lots?qty:1,total=lotPrice(size.price,n);
+    const free=!!(size.freeShipping||m.freeShipping);
     priceEl.innerHTML=n>1?`${total} € <s>${size.price*n} €</s>`:`${total} €`;
-    if(reassure) reassure.textContent=m.freeShipping?`${total} €, livraison offerte`:`${total} € + 3,90 € de livraison`;
+    if(reassure) reassure.textContent=free?`${total} €, livraison offerte`:`${total} € + 3,90 € de livraison`;
+    const ship=el.querySelector(".ship");
+    if(ship&&m.sizes.some(s=>s.freeShipping)&&!m.freeShipping){
+      ship.innerHTML=free
+        ?"Livraison offerte · fabriquée sur commande dans le Tarn · expédition sous 2-3 jours"
+        :"Livraison 3,90 € · expédition sous 2-3 jours · offerte dès 30 € avec le code <b>LIVRAISON30</b>";
+    }
     const colorLinks=STRIPE_COLOR[m.id]&&STRIPE_COLOR[m.id][current.name];
     const sized=colorLinks?colorLinks[size.cm]:links[size.cm];
     const pay=(n>1?lots[size.cm][n]:sized)||"";
@@ -131,7 +170,8 @@ function enhanceModel(el,m){
     else{buy.removeAttribute("target");buy.removeAttribute("rel");}
     if(qtyLabel) qtyLabel.textContent=n>1?`${n} Vierges`:"1 Vierge";
     if(qtysEl) [...qtysEl.children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===n));
-    if(hint&&m.colors.length>1&&links[size.cm]&&!STRIPE_COLOR[m.id]){hint.hidden=false;hint.textContent=n>1?"Vous choisirez la couleur de chaque Vierge sur la page de paiement : vous pouvez les varier.":"Vous choisirez la couleur sur la page de paiement.";}
+    if(hint&&current.note){hint.hidden=false;hint.textContent=current.note;}
+    else if(hint&&m.colors.length>1&&links[size.cm]&&!STRIPE_COLOR[m.id]){hint.hidden=false;hint.textContent=n>1?"Vous choisirez la couleur de chaque Vierge sur la page de paiement : vous pouvez les varier.":"Vous choisirez la couleur sur la page de paiement.";}
     else if(hint) hint.hidden=true;
   }
   if(lots&&qtyBlock&&qtysEl){
@@ -142,8 +182,8 @@ function enhanceModel(el,m){
   if(sizesEl){
     sizesEl.innerHTML="";
     function setSize(sz){
-      size=sz;if(sizeLabel) sizeLabel.textContent=lab(sz);refresh();
-      [...sizesEl.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.cm==sz.cm));
+      if(!sizesFor(current).some(s=>String(s.cm)===String(sz.cm))) return;
+      size=sz;refresh();
     }
     m.sizes.forEach(sz=>{
       const b=document.createElement("button");b.type="button";b.className="size";b.dataset.cm=sz.cm;
@@ -177,7 +217,7 @@ function enhanceModel(el,m){
     chips.innerHTML="";
     m.colors.forEach(c=>{
       const b=document.createElement("button");b.type="button";b.className="chip";
-      b.dataset.c=c.name;b.style.background=c.hex;b.setAttribute("aria-label",c.name);b.title=c.name;
+      b.dataset.c=c.name;b.style.background=c.swatch||c.hex;b.setAttribute("aria-label",c.name);b.title=c.name;
       b.onclick=()=>show(c,0);chips.appendChild(b);
     });
     if(m.colors.length<2) chips.hidden=true;
@@ -187,7 +227,7 @@ function enhanceModel(el,m){
     ask.addEventListener("click",()=>{
       const fModel=document.getElementById("f-model"),fColor=document.getElementById("f-color"),fSize=document.getElementById("f-size");
       if(!fModel||typeof fillColors!=="function") return;
-      fModel.value=m.id;fillColors();if(fColor) fColor.value=current.name;if(fSize) fSize.value=size.cm;
+      fModel.value=m.id;fillColors();if(fColor) fColor.value=current.name;if(typeof fillSizes==="function") fillSizes();if(fSize) fSize.value=size.cm;
     });
   }
   show(current,0);
