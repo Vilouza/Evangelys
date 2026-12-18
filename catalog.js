@@ -26,7 +26,7 @@ const STRIPE_COLOR={
   },
   "double-couronne":{
     "Blanc":{10:"https://buy.stripe.com/00w8wObf3131eoL3qggUM0H",15:"https://buy.stripe.com/8x25kCdnbbHFdkH2mcgUM0I",20:"https://buy.stripe.com/eVq7sKfvjeTRcgD3qggUM0J",25:"https://buy.stripe.com/fZufZg0ApdPN6Wjf8YgUM0K",40:"https://buy.stripe.com/14A14m2Ix7rp3K73qggUM0P",50:"https://buy.stripe.com/28E14mfvjcLJcgD7GwgUM0Q",60:"https://buy.stripe.com/eVqfZggzndPNbcz7GwgUM0R",70:"https://buy.stripe.com/eVq28q82RfXV4Ob2mcgUM0S"},
-    "Blanc & couronnes or":{10:"https://buy.stripe.com/00w9AS4QF6nlgwT1i8gUM0L",15:"https://buy.stripe.com/3cI8wO4QFfXVbcz7GwgUM0M",20:"https://buy.stripe.com/28E4gycj7aDBbcz1i8gUM0N",25:"https://buy.stripe.com/7sY00i1Et1314Ob5yogUM0O"}
+    "Blanc & couronnes or":{10:"https://buy.stripe.com/eVqaEWdnb5jhbcz6CsgUM0T",15:"https://buy.stripe.com/5kQ5kCgzn2753K7bWMgUM0U",20:"https://buy.stripe.com/6oU28q82R4fd1BZ1i8gUM0V",25:"https://buy.stripe.com/aFa00i0Aph1Z94r6CsgUM0W"}
   }
 };
 /* Lots de Vierges : chaque Vierge en plus coûte 2 € de moins. */
@@ -90,11 +90,12 @@ const MODELS=[
   {id:"double-couronne",slug:"statue-vierge-a-l-enfant-double-couronne",name:"La Vierge à l'Enfant double couronne",kind:"Socle rond · blanc ou couronnes dorées",
    text:"La Vierge Marie porte l'Enfant Jésus, tous deux couronnés, sur un socle rond épuré. Finition blanc ivoire mat, ou blanc avec les couronnes de Marie et de Jésus dorées. En blanc, de 10 à 70 cm, livraison offerte de 40 à 70 cm. Avec les couronnes dorées, de 10 à 25 cm. Fabriquée sur commande dans le Tarn, expédition sous 2-3 jours.",
    colors:[
-     {name:"Blanc",hex:"#f4f4f2",photos:["double-couronne-blanc-1","double-couronne-blanc-2","double-couronne-blanc-3"]},
      {name:"Blanc & couronnes or",hex:"#d8a542",swatch:"linear-gradient(135deg,#f7f4ee 42%,#d8a542 58%)",
       photos:["double-couronne-or-1","double-couronne-or-2","double-couronne-or-3"],
       cms:[10,15,20,25],
-      note:"Les tailles de 40 à 70 cm sont proposées en blanc uniquement, avec la livraison offerte."}],
+      prices:{10:17,15:25,20:33,25:41},
+      note:"Les tailles de 40 à 70 cm sont proposées en blanc uniquement, avec la livraison offerte."},
+     {name:"Blanc",hex:"#f4f4f2",photos:["double-couronne-blanc-1","double-couronne-blanc-2","double-couronne-blanc-3"]}],
    sizes:[{cm:10,price:15},{cm:15,price:22},{cm:20,price:29},{cm:25,price:36},{cm:40,price:60,freeShipping:true},{cm:50,price:70,freeShipping:true},{cm:60,price:80,freeShipping:true},{cm:70,price:90,freeShipping:true}]},
   {id:"coeur",slug:"statue-sacre-coeur",name:"Le Sacré-Cœur de Jésus",kind:"Blanche et or",
    text:"Statue du Sacré-Cœur : Jésus présente le cœur enflammé. Finition blanche et or, le cœur doré se détachant sur le manteau blanc. De 10 à 25 cm, pour un coin prière ou un cadeau de baptême, de communion ou de mariage. Expédition sous 2-3 jours.",
@@ -134,7 +135,8 @@ function enhanceModel(el,m){
   const sizesEl=el.querySelector(".sizes:not(.qtys)"),sizeLabel=el.querySelector(".size-label"),priceEl=el.querySelector(".price"),reassure=el.querySelector(".reassure-price");
   let size=m.sizes[0];
   let current=m.colors[0];
-  /* cms, sur une couleur, limite les tailles proposées (ex. couronnes or : 10 à 25 cm). */
+  /* cms, sur une couleur, limite les tailles proposées (ex. couronnes or : 10 à 25 cm).
+     prices, sur une couleur, remplace le prix de la taille (ex. couronnes or : +15 %). */
   function sizesFor(color){
     if(color&&color.cms) return m.sizes.filter(s=>color.cms.some(cm=>String(cm)===String(s.cm)));
     return m.sizes;
@@ -151,7 +153,8 @@ function enhanceModel(el,m){
       });
     }
     if(sizeLabel) sizeLabel.textContent=lab(size);
-    const n=lots?qty:1,total=lotPrice(size.price,n);
+    const unitPrice=(current.prices&&current.prices[size.cm]!=null)?current.prices[size.cm]:size.price;
+    const n=lots?qty:1,total=lotPrice(unitPrice,n);
     const free=!!(size.freeShipping||m.freeShipping);
     priceEl.innerHTML=n>1?`${total} € <s>${size.price*n} €</s>`:`${total} €`;
     if(reassure) reassure.textContent=free?`${total} €, livraison offerte`:`${total} € + 3,90 € de livraison`;
